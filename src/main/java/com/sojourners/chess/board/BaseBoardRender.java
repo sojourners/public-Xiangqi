@@ -38,6 +38,7 @@ public abstract class BaseBoardRender implements BoardRender {
         canvas.setWidth(2 * padding + piece * 9);
         canvas.setHeight(2 * padding + piece * 10);
 
+        gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         // 绘制背景图片
         drawBackgroundImage(canvas.getWidth(), canvas.getHeight());
         // 绘制棋盘线
