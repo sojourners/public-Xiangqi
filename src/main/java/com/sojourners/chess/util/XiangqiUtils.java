@@ -750,7 +750,7 @@ public class XiangqiUtils {
         if (d >= '1' && d <= '9') d = (char) (d - '1' + '１');
         char piece;
         int fromI = 0, fromJ = 0, toI = 0, toJ = 0;
-        boolean isRed = map.containsValue(String.valueOf(d));
+        boolean isRed = cnMap.containsKey(d);
         if (a == '前' || a == '中' || a == '后') {
             piece = cnMap.get(b);
             piece = isRed ? Character.toUpperCase(piece) : Character.toLowerCase(piece);
@@ -820,6 +820,18 @@ public class XiangqiUtils {
             for (int i = 0; i < 10; i++) {
                 if (board[i][fromJ] == piece) {
                     fromI = i;
+                    if (piece == 'B' && fromI == 5 && board[9][fromJ] == piece && c == '进') {
+                        fromI = 9;
+                    }
+                    if (piece == 'b' && fromI == 0 && board[4][fromJ] == piece && c == '退') {
+                        fromI = 4;
+                    }
+                    if (piece == 'A' && fromI == 7 && board[9][fromJ] == piece && c == '进') {
+                        fromI = 9;
+                    }
+                    if (piece == 'a' && fromI == 0 && board[2][fromJ] == piece && c == '退') {
+                        fromI = 2;
+                    }
                     break;
                 }
             }
