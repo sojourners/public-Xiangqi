@@ -241,6 +241,9 @@ public class App extends Application {
             default -> {
             }
         }
+        if (com.sun.jna.Platform.isMac() && !root.getStyleClass().contains("mac")) {
+            root.getStyleClass().add("mac");
+        }
         scene.getStylesheets().add(stylesheet);
         applyThemeToLocalStylesheets(root, stylesheet);
     }

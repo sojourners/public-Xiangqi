@@ -292,3 +292,7 @@
 .dark-theme .piece-shadow-length .axis-minor-tick-mark {
     -fx-stroke: #879a8d;
 }
+
+.light-theme.mac, .dark-theme.mac {
+    -fx-font-family: "PingFang SC";
+}
