@@ -36,3 +36,7 @@
 .light-theme .negative-score {
     -fx-text-fill: red;
 }
+
+.light-theme.mac, .dark-theme.mac {
+    -fx-font-family: "PingFang SC";
+}
