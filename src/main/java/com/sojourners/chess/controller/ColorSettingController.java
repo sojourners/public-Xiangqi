@@ -1,6 +1,7 @@
 package com.sojourners.chess.controller;
 
 import com.sojourners.chess.board.PieceShadow;
+import com.sojourners.chess.App;
 import com.sojourners.chess.config.Properties;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
@@ -50,6 +51,9 @@ public class ColorSettingController {
     private ColorPicker branchStepNumberColor;
 
     @FXML
+    private RadioButton systemTheme;
+
+    @FXML
     private RadioButton lightTheme;
     @FXML
     private RadioButton darkTheme;
@@ -94,6 +98,7 @@ public class ColorSettingController {
         branchStepColor.setValue(Color.web(prop.getBranchStepColor()));
         branchStepNumberColor.setValue(Color.web(prop.getBranchStepNumberColor()));
 
+        systemTheme.setUserData(Properties.ColorTheme.SYSTEM);
         lightTheme.setUserData(Properties.ColorTheme.LIGHT);
         darkTheme.setUserData(Properties.ColorTheme.DARK);
         eyeGreenTheme.setUserData(Properties.ColorTheme.EYE_GREEN);
@@ -102,7 +107,7 @@ public class ColorSettingController {
         themeGroup.selectToggle(themeGroup.getToggles().stream()
                 .filter(toggle -> toggle.getUserData() == colorTheme)
                 .findFirst()
-                .orElse(lightTheme));
+                .orElse(systemTheme));
         configurePieceShadow();
     }
 
@@ -169,7 +174,7 @@ public class ColorSettingController {
         GraphicsContext gc = pieceShadowDirection.getGraphicsContext2D();
         double cx = pieceShadowDirection.getWidth() / 2d;
         double cy = pieceShadowDirection.getHeight() / 2d;
-        boolean dark = prop.getColorTheme() == Properties.ColorTheme.DARK;
+        boolean dark = App.isDarkTheme();
         Color ink = Color.web(dark ? "#D9E0DB" : "#465149");
         Color accent = Color.web(dark ? "#92C3AC" : "#3E735A");
         gc.clearRect(0, 0, pieceShadowDirection.getWidth(), pieceShadowDirection.getHeight());
@@ -237,7 +242,7 @@ public class ColorSettingController {
 
     @FXML
     private void resetTheme() {
-        lightTheme.setSelected(true);
+        systemTheme.setSelected(true);
     }
 
     @FXML
