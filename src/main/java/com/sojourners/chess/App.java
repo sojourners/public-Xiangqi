@@ -6,6 +6,8 @@ import com.sojourners.chess.controller.Controller;
 import com.sojourners.chess.controller.EditChessBoardController;
 import com.sojourners.chess.controller.LocalBookController;
 import javafx.application.Application;
+import javafx.application.ColorScheme;
+import javafx.application.Platform;
 import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -49,6 +51,12 @@ public class App extends Application {
         Scene scene = new Scene(root);
         applyTheme(scene);
         primaryStage.setScene(scene);
+        // 系统外观变化时，跟随系统的窗口实时切换
+        Platform.getPreferences().colorSchemeProperty().addListener((observable, oldValue, newValue) -> {
+            if (Properties.getInstance().getColorTheme() == Properties.ColorTheme.SYSTEM) {
+                refreshTheme();
+            }
+        });
         primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/image/icon.png")));
 
         primaryStage.setOnCloseRequest(new EventHandler() {
@@ -226,13 +234,20 @@ public class App extends Application {
         }
     }
 
+    public static boolean isDarkTheme() {
+        Properties.ColorTheme theme = Properties.getInstance().getColorTheme();
+        return theme == Properties.ColorTheme.DARK
+                || theme == Properties.ColorTheme.SYSTEM
+                && Platform.getPreferences().getColorScheme() == ColorScheme.DARK;
+    }
+
     public static void applyTheme(Scene scene) {
         scene.getStylesheets().removeAll(LIGHT_THEME, DARK_THEME);
         Parent root = scene.getRoot();
         root.getStyleClass().removeAll("light-theme", "dark-theme", "eye-green-theme", "warm-yellow-theme");
 
         Properties.ColorTheme colorTheme = Properties.getInstance().getColorTheme();
-        boolean dark = colorTheme == Properties.ColorTheme.DARK;
+        boolean dark = isDarkTheme();
         String stylesheet = dark ? DARK_THEME : LIGHT_THEME;
         root.getStyleClass().add(dark ? "dark-theme" : "light-theme");
         switch (colorTheme) {

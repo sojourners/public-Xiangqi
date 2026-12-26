@@ -138,6 +138,9 @@ public class Controller implements EngineCallBack, LinkerCallBack, ChessManualCa
 
     @FXML
     private RadioMenuItem menuOfDefaultBoard;
+
+    @FXML
+    private RadioMenuItem menuOfAutoBoard;
     @FXML
     private Menu menuOfBoardStyle;
 
@@ -243,7 +246,9 @@ public class Controller implements EngineCallBack, LinkerCallBack, ChessManualCa
     @FXML
     void boardStyleSelected(ActionEvent event) {
         RadioMenuItem item = (RadioMenuItem) event.getSource();
-        if (item.equals(menuOfDefaultBoard)) {
+        if (item.equals(menuOfAutoBoard)) {
+            prop.setBoardStyle(ChessBoard.BoardStyle.AUTO);
+        } else if (item.equals(menuOfDefaultBoard)) {
             prop.setBoardStyle(ChessBoard.BoardStyle.DEFAULT);
         } else {
             prop.setBoardStyle(ChessBoard.BoardStyle.CUSTOM);
@@ -770,7 +775,7 @@ public class Controller implements EngineCallBack, LinkerCallBack, ChessManualCa
     void colorSettingClick(ActionEvent e) {
         if (App.openColorSetting()) {
             App.refreshTheme();
-            board.refresh();
+            board.setBoardStyle(prop.getBoardStyle(), prop.getCustomSkin(), this.canvas);
         }
     }
 
@@ -919,6 +924,9 @@ public class Controller implements EngineCallBack, LinkerCallBack, ChessManualCa
         setButtonTips();
         // 棋盘
         initChessBoard();
+        // 系统外观变化时，重建棋盘样式
+        Platform.getPreferences().colorSchemeProperty().addListener((observable, oldValue, newValue) ->
+                Platform.runLater(() -> board.setBoardStyle(prop.getBoardStyle(), prop.getCustomSkin(), this.canvas)));
         // 库招表
         initBookTable();
         // 引擎view
@@ -1080,7 +1088,7 @@ public class Controller implements EngineCallBack, LinkerCallBack, ChessManualCa
     }
 
     private void initBoardStyleMenu() {
-        menuOfDefaultBoard.setSelected(true);
+        (prop.getBoardStyle() == ChessBoard.BoardStyle.AUTO ? menuOfAutoBoard : menuOfDefaultBoard).setSelected(true);
         File[] skinDirectories = new File(PathUtils.getJarPath(), "ui").listFiles(File::isDirectory);
         if (skinDirectories == null) {
             return;

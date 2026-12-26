@@ -84,11 +84,12 @@
                     <ColumnConstraints halignment="CENTER" minWidth="90.0" />
                 </columnConstraints>
                 <HBox alignment="CENTER_LEFT" spacing="24.0" GridPane.columnSpan="4">
-                    <RadioButton fx:id="lightTheme" mnemonicParsing="false" text="浅色">
+                    <RadioButton fx:id="systemTheme" mnemonicParsing="false" text="跟随系统">
                         <toggleGroup>
                             <ToggleGroup fx:id="themeGroup" />
                         </toggleGroup>
                     </RadioButton>
+                    <RadioButton fx:id="lightTheme" mnemonicParsing="false" text="浅色" toggleGroup="$themeGroup" />
                     <RadioButton fx:id="darkTheme" mnemonicParsing="false" text="深色" toggleGroup="$themeGroup" />
                     <RadioButton fx:id="eyeGreenTheme" mnemonicParsing="false" text="淡绿色" toggleGroup="$themeGroup" />
                     <RadioButton fx:id="warmYellowTheme" mnemonicParsing="false" text="暖黄色" toggleGroup="$themeGroup" />

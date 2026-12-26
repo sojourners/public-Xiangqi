@@ -30,7 +30,7 @@ public class Properties implements Serializable {
     private static Properties prop;
 
     private ChessBoard.BoardSize boardSize;
-    private ChessBoard.BoardStyle boardStyle = ChessBoard.BoardStyle.DEFAULT;
+    private ChessBoard.BoardStyle boardStyle = ChessBoard.BoardStyle.AUTO;
 
     private boolean stepTip;
 
@@ -147,6 +147,7 @@ public class Properties implements Serializable {
     }
 
     public enum ColorTheme {
+        SYSTEM,
         LIGHT,
         DARK,
         EYE_GREEN,
@@ -697,7 +698,7 @@ public class Properties implements Serializable {
     }
 
     public ColorTheme getColorTheme() {
-        return colorTheme == null ? ColorTheme.LIGHT : colorTheme;
+        return colorTheme == null ? ColorTheme.SYSTEM : colorTheme;
     }
 
     public void setColorTheme(ColorTheme colorTheme) {

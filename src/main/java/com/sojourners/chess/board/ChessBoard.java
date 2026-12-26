@@ -1,5 +1,7 @@
 package com.sojourners.chess.board;
 
+import com.sojourners.chess.App;
+
 import com.sojourners.chess.config.Properties;
 import com.sojourners.chess.media.SoundPlayer;
 import com.sojourners.chess.util.PathUtils;
@@ -137,15 +139,25 @@ public class ChessBoard {
         AUTOFIT_BOARD
     }
     public enum BoardStyle {
+        AUTO,
         DEFAULT,
         CUSTOM;
+    }
+
+    /** 按棋盘样式创建渲染器；AUTO：深色主题用“红黑”，其他用默认 */
+    public static BaseBoardRender createRender(Canvas canvas, BoardStyle style, String customSkin) {
+        if (style == BoardStyle.AUTO) {
+            style = App.isDarkTheme() ? BoardStyle.CUSTOM : BoardStyle.DEFAULT;
+            customSkin = "红黑";
+        }
+        return style == BoardStyle.CUSTOM && CustomBoardRender.isSkinAvailable(customSkin)
+                ? new CustomBoardRender(canvas, customSkin) : new DefaultBoardRender(canvas);
     }
 
     public ChessBoard(Canvas canvas, BoardSize bs, BoardStyle style, String customSkin, boolean stepTip, boolean manualTip,
                       boolean showMultiPV, boolean stepSound, boolean showNumber, String fenCode) {
         if (this.boardRender == null) {
-            this.boardRender = style == BoardStyle.CUSTOM && CustomBoardRender.isSkinAvailable(customSkin)
-                    ? new CustomBoardRender(canvas, customSkin) : new DefaultBoardRender(canvas);
+            this.boardRender = createRender(canvas, style, customSkin);
         }
 
         this.stepTip = stepTip;
@@ -214,8 +226,7 @@ public class ChessBoard {
     }
 
     public void setBoardStyle(BoardStyle style, String customSkin, Canvas canvas) {
-        this.boardRender = style == BoardStyle.CUSTOM && CustomBoardRender.isSkinAvailable(customSkin)
-                ? new CustomBoardRender(canvas, customSkin) : new DefaultBoardRender(canvas);
+        this.boardRender = createRender(canvas, style, customSkin);
         this.paint();
     }
 
