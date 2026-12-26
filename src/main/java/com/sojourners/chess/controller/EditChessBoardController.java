@@ -199,10 +199,8 @@ public class EditChessBoardController {
 
     public void initialize() {
         Properties prop = Properties.getInstance();
-        boolean useCustomSkin = prop.getBoardStyle() == ChessBoard.BoardStyle.CUSTOM
-                && CustomBoardRender.isSkinAvailable(prop.getCustomSkin());
-        this.boardRender = useCustomSkin ? new CustomBoardRender(canvas, prop.getCustomSkin()) : new DefaultBoardRender(canvas);
-        this.demoBoardRender = useCustomSkin ? new CustomBoardRender(demoCanvas, prop.getCustomSkin()) : new DefaultBoardRender(demoCanvas);
+        this.boardRender = ChessBoard.createRender(canvas, prop.getBoardStyle(), prop.getCustomSkin());
+        this.demoBoardRender = ChessBoard.createRender(demoCanvas, prop.getBoardStyle(), prop.getCustomSkin());
         this.boardSize = ChessBoard.BoardSize.MIDDLE_BOARD;
 
         ToggleGroup group = new ToggleGroup();

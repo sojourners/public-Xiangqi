@@ -101,9 +101,7 @@ public class AnalysisBoardController {
 
     public void reset(char[][] source, boolean redGo, boolean reverse) {
         Properties prop = Properties.getInstance();
-        boolean customSkin = prop.getBoardStyle() == ChessBoard.BoardStyle.CUSTOM
-                && CustomBoardRender.isSkinAvailable(prop.getCustomSkin());
-        boardRender = customSkin ? new CustomBoardRender(canvas, prop.getCustomSkin()) : new DefaultBoardRender(canvas);
+        boardRender = ChessBoard.createRender(canvas, prop.getBoardStyle(), prop.getCustomSkin());
         board = copy(source);
         initialRedGo = redGo;
         this.redGo = redGo;

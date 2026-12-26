@@ -113,11 +113,12 @@
                         <CheckMenuItem fx:id="menuOfShowStatus" mnemonicParsing="false" onAction="#showStatusBarClick" text="显示状态栏" />
                         <Menu fx:id="menuOfBoardStyle" mnemonicParsing="false" text="棋盘样式">
                             <items>
-                                <RadioMenuItem fx:id="menuOfDefaultBoard" mnemonicParsing="false" onAction="#boardStyleSelected" text="默认">
+                                <RadioMenuItem fx:id="menuOfAutoBoard" mnemonicParsing="false" onAction="#boardStyleSelected" text="跟随主题">
                                     <toggleGroup>
                                         <ToggleGroup fx:id="boardStyle1" />
                                     </toggleGroup>
                                 </RadioMenuItem>
+                                <RadioMenuItem fx:id="menuOfDefaultBoard" mnemonicParsing="false" onAction="#boardStyleSelected" text="默认" toggleGroup="$boardStyle1" />
                             </items>
                         </Menu>
                         <Menu mnemonicParsing="false" text="棋盘大小">
